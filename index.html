@@ -1,11 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>یه گل برای تو 🌷</title>
+<meta name="theme-color" content="#10091d">
+<title>برای تو ❤️</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --pink: #ff75ad;
+    --light: #ffd5e6;
+    --purple: #a36bff;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,222 +24,407 @@
 
 body {
     min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Vazirmatn', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 45%, #43204c 0%, transparent 55%),
+        linear-gradient(145deg, #080714, #160d28 55%, #25102b);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .3;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.7); }
+}
+
+.scene {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    font-family: Tahoma, sans-serif;
-    background: linear-gradient(135deg, #210b2c, #552044, #9b4778);
-    color: white;
-}
-
-.container {
-    text-align: center;
-    padding: 30px;
+    padding: 25px;
+    position: relative;
     z-index: 2;
 }
 
-h1 {
-    font-size: 30px;
-    color: #ffd5e5;
-    margin-bottom: 15px;
-    animation: appear 2s ease;
-}
-
-p {
-    color: #f8d9e8;
-    font-size: 15px;
-}
-
-.flower {
+.card {
+    width: min(440px, 100%);
+    min-height: 650px;
+    padding: 35px 25px;
+    text-align: center;
     position: relative;
-    width: 220px;
-    height: 300px;
-    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 32px;
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 30px 100px #0006,
+                inset 0 1px 0 #ffffff15;
+    animation: entrance 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes entrance {
+    from { opacity: 0; transform: translateY(35px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tag {
+    padding: 7px 17px;
+    border-radius: 30px;
+    background: #ff75ad18;
+    border: 1px solid #ff75ad44;
+    color: #ffb8d5;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 700;
+    background: linear-gradient(90deg,#fff,#ffb4d4,#d4a7ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #c6b5d5;
+    font-size: 13px;
+    font-weight: 300;
+}
+
+.flower-area {
+    width: 260px;
+    height: 290px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-top: 20px;
+}
+
+.glow {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    background: #ff398c;
+    filter: blur(85px);
+    opacity: .27;
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.4); opacity: .45; }
+}
+
+.rose {
+    width: 180px;
+    height: 210px;
+    position: relative;
+    animation: floating 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff4e9855);
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(5px) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
 }
 
 .stem {
     position: absolute;
     width: 7px;
-    height: 170px;
-    background: linear-gradient(to right, #267b43, #71d77c);
+    height: 115px;
+    background: linear-gradient(90deg,#176c43,#70d68c);
     bottom: 0;
-    left: 107px;
+    left: 87px;
     border-radius: 10px;
-    transform-origin: bottom;
-    animation: grow 2s ease forwards;
+    z-index: 0;
 }
 
 .leaf {
     position: absolute;
     width: 65px;
     height: 30px;
-    background: linear-gradient(135deg, #65d77c, #176b43);
+    background: linear-gradient(135deg,#8ae5a1,#176c43);
     border-radius: 100% 0 100% 0;
 }
 
-.leaf.left {
-    bottom: 75px;
-    left: 45px;
-    transform: rotate(15deg);
+.leaf.one {
+    bottom: 45px;
+    left: 29px;
+    transform: rotate(10deg);
 }
 
-.leaf.right {
-    bottom: 115px;
-    right: 40px;
+.leaf.two {
+    bottom: 75px;
+    right: 22px;
     transform: rotate(75deg);
 }
 
-.bloom {
+.bud {
     position: absolute;
-    width: 160px;
-    height: 160px;
+    width: 130px;
+    height: 140px;
+    left: 25px;
     top: 0;
-    left: 30px;
-    animation: bloom 2s ease-out forwards;
 }
 
 .petal {
     position: absolute;
-    width: 55px;
-    height: 80px;
-    left: 52px;
-    top: 0;
-    transform-origin: 50% 80px;
-    border-radius: 50% 50% 45% 45%;
-    background: linear-gradient(145deg, #ffb3d1, #ff438e);
-    box-shadow: inset -5px -5px 12px #d92b71;
+    width: 64px;
+    height: 94px;
+    left: 33px;
+    top: 13px;
+    border-radius: 50% 50% 43% 43%;
+    transform-origin: 50% 80%;
+    background: linear-gradient(145deg,#ffb3d0 0%,#ff5799 48%,#a71959 100%);
+    box-shadow: inset -7px -8px 15px #870c4c55,
+                inset 5px 5px 12px #fff4;
+    animation: openPetal 2s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.petal:nth-child(1) { transform: rotate(0deg); }
-.petal:nth-child(2) { transform: rotate(60deg); }
-.petal:nth-child(3) { transform: rotate(120deg); }
-.petal:nth-child(4) { transform: rotate(180deg); }
-.petal:nth-child(5) { transform: rotate(240deg); }
-.petal:nth-child(6) { transform: rotate(300deg); }
+.petal:nth-child(1) { --angle: 0deg; animation-delay: .3s; }
+.petal:nth-child(2) { --angle: 60deg; animation-delay: .45s; }
+.petal:nth-child(3) { --angle: 120deg; animation-delay: .6s; }
+.petal:nth-child(4) { --angle: 180deg; animation-delay: .75s; }
+.petal:nth-child(5) { --angle: 240deg; animation-delay: .9s; }
+.petal:nth-child(6) { --angle: 300deg; animation-delay: 1.05s; }
 
-.center {
+@keyframes openPetal {
+    from {
+        transform: rotate(var(--angle)) scale(.1);
+        opacity: 0;
+    }
+    to {
+        transform: rotate(var(--angle)) scale(1);
+        opacity: 1;
+    }
+}
+
+.core {
     position: absolute;
-    width: 45px;
-    height: 45px;
-    background: radial-gradient(#fff2a1, #ffb52e);
+    width: 42px;
+    height: 42px;
+    top: 54px;
+    left: 44px;
     border-radius: 50%;
-    top: 58px;
-    left: 57px;
-    box-shadow: 0 0 25px #ffc34e;
-    z-index: 2;
+    background: radial-gradient(circle at 35% 30%,#fff0a7,#ffb22e 65%,#e46b18);
+    box-shadow: 0 0 25px #ffc44b99;
+    z-index: 5;
 }
 
-button {
-    margin-top: 20px;
-    padding: 13px 28px;
-    border: none;
-    border-radius: 30px;
-    background: #ff79ae;
+.core::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: #ffdc76;
+    box-shadow: 0 0 10px white;
+}
+
+.message {
+    margin-top: 4px;
+    line-height: 2.1;
+    font-size: 14px;
+    color: #e5d4ef;
+}
+
+.message strong {
+    color: #ff9fc5;
+    font-weight: 600;
+}
+
+.action {
+    margin-top: 22px;
+    padding: 13px 30px;
+    border: 0;
+    border-radius: 15px;
     color: white;
-    font-size: 15px;
+    font: inherit;
+    font-size: 14px;
     cursor: pointer;
+    background: linear-gradient(110deg,#ed5796,#a45be8);
+    box-shadow: 0 8px 30px #d64e9b44;
     transition: .3s;
 }
 
-button:hover {
-    transform: scale(1.08);
-    background: #ff4c91;
+.action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #d64e9b77;
 }
 
-#message {
-    margin-top: 20px;
-    font-size: 17px;
-    color: #ffe0ed;
+.hidden-message {
     display: none;
-    animation: appear 1s ease;
+    margin-top: 17px;
+    padding: 15px;
+    border-radius: 16px;
+    width: 100%;
+    background: #ffffff0b;
+    border: 1px solid #ff9fc533;
+    color: #ffe0ed;
+    font-size: 14px;
+    line-height: 2;
+    animation: entrance .7s ease both;
 }
 
-.heart {
+.hidden-message.show {
+    display: block;
+}
+
+.footer {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 11px;
+    color: #9e8cac;
+}
+
+.particle {
     position: fixed;
-    color: #ffb4d1;
-    opacity: .5;
-    animation: float 8s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+    animation: drift linear forwards;
 }
 
-@keyframes bloom {
-    from { transform: scale(0) rotate(-90deg); }
-    to { transform: scale(1) rotate(0deg); }
+@keyframes drift {
+    from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: .8; }
+    90% { opacity: .7; }
+    to { transform: translateY(-15vh) rotate(400deg); opacity: 0; }
 }
 
-@keyframes grow {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
+@media(max-height: 720px) {
+    .card { min-height: 570px; padding: 22px; }
+    .flower-area { transform: scale(.8); margin: 0; }
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-    from {
-        transform: translateY(110vh) rotate(0deg);
-    }
-    to {
-        transform: translateY(-20vh) rotate(360deg);
-    }
+@media(max-width: 400px) {
+    .card { min-height: 610px; padding: 25px 18px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="stars" id="stars"></div>
 
-    <h1>یه گل برای تو 🌷</h1>
-    <p>چون بعضی آدما خودشون قشنگ‌ترین گل دنیان...</p>
+<main class="scene">
+    <section class="card">
 
-    <div class="flower">
+        <div class="tag">✦ A LITTLE GIFT FOR YOU ✦</div>
 
-        <div class="stem"></div>
+        <h1>برای قشنگ‌ترین آدم دنیا</h1>
 
-        <div class="leaf left"></div>
-        <div class="leaf right"></div>
+        <p class="subtitle">
+            یه چیز کوچیک، با یه عالمه حس خوب...
+        </p>
 
-        <div class="bloom">
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="center"></div>
+        <div class="flower-area">
+            <div class="glow"></div>
+
+            <div class="rose">
+                <div class="stem"></div>
+                <div class="leaf one"></div>
+                <div class="leaf two"></div>
+
+                <div class="bud">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="core"></div>
+                </div>
+            </div>
         </div>
 
-    </div>
+        <p class="message">
+            بعضی زیبایی‌ها رو نمیشه توصیف کرد...<br>
+            فقط میشه از دیدنشون <strong>لذت برد.</strong>
+        </p>
 
-    <p>این گل هیچ‌وقت پژمرده نمی‌شه ❤️</p>
+        <button class="action" id="reveal">
+            یه پیام مخصوص تو 💌
+        </button>
 
-    <button onclick="showMessage()">
-        یه چیز دیگه هم هست 💌
-    </button>
+        <div class="hidden-message" id="secret">
+            بین این همه گل توی دنیا،<br>
+            این یکی رو انتخاب کردم که<br>
+            فقط به یاد تو باشه. ❤️
+        </div>
 
-    <div id="message">
-        فقط خواستم بدونی که بودنت قشنگه ❤️
-    </div>
+        <div class="footer">
+            MADE WITH LOVE · JUST FOR YOU ♡
+        </div>
 
-</div>
+    </section>
+</main>
 
 <script>
-function showMessage() {
-    document.getElementById("message").style.display = "block";
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 110; i++) {
+    const star = document.createElement('span');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (1.5 + Math.random() * 4) + 's');
+    star.style.animationDelay = Math.random() * 4 + 's';
+    stars.appendChild(star);
 }
 
-for (let i = 0; i < 20; i++) {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "♥";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDelay = Math.random() * 8 + "s";
-    heart.style.fontSize = (12 + Math.random() * 20) + "px";
-    document.body.appendChild(heart);
+function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = Math.random() > .5 ? '✿' : '♥';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (10 + Math.random() * 15) + 'px';
+    p.style.color = Math.random() > .5 ? '#ff9fc5' : '#d5a7ff';
+    p.style.animationDuration = (8 + Math.random() * 10) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 19000);
 }
+
+setInterval(createPetal, 700);
+
+document.getElementById('reveal').addEventListener('click', function() {
+    const secret = document.getElementById('secret');
+    secret.classList.toggle('show');
+
+    this.textContent = secret.classList.contains('show')
+        ? 'یه بار دیگه بخون ❤️'
+        : 'یه پیام مخصوص تو 💌';
+});
 </script>
 
 </body>
