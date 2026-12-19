@@ -1,1 +1,237 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه گل برای تو 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #210b2c, #552044, #9b4778);
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 30px;
+    color: #ffd5e5;
+    margin-bottom: 15px;
+    animation: appear 2s ease;
+}
+
+p {
+    color: #f8d9e8;
+    font-size: 15px;
+}
+
+.flower {
+    position: relative;
+    width: 220px;
+    height: 300px;
+    margin: 30px auto;
+}
+
+.stem {
+    position: absolute;
+    width: 7px;
+    height: 170px;
+    background: linear-gradient(to right, #267b43, #71d77c);
+    bottom: 0;
+    left: 107px;
+    border-radius: 10px;
+    transform-origin: bottom;
+    animation: grow 2s ease forwards;
+}
+
+.leaf {
+    position: absolute;
+    width: 65px;
+    height: 30px;
+    background: linear-gradient(135deg, #65d77c, #176b43);
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    bottom: 75px;
+    left: 45px;
+    transform: rotate(15deg);
+}
+
+.leaf.right {
+    bottom: 115px;
+    right: 40px;
+    transform: rotate(75deg);
+}
+
+.bloom {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 0;
+    left: 30px;
+    animation: bloom 2s ease-out forwards;
+}
+
+.petal {
+    position: absolute;
+    width: 55px;
+    height: 80px;
+    left: 52px;
+    top: 0;
+    transform-origin: 50% 80px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(145deg, #ffb3d1, #ff438e);
+    box-shadow: inset -5px -5px 12px #d92b71;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: radial-gradient(#fff2a1, #ffb52e);
+    border-radius: 50%;
+    top: 58px;
+    left: 57px;
+    box-shadow: 0 0 25px #ffc34e;
+    z-index: 2;
+}
+
+button {
+    margin-top: 20px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff79ae;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff4c91;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #ffe0ed;
+    display: none;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    color: #ffb4d1;
+    opacity: .5;
+    animation: float 8s linear infinite;
+}
+
+@keyframes bloom {
+    from { transform: scale(0) rotate(-90deg); }
+    to { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+    to {
+        transform: translateY(-20vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>یه گل برای تو 🌷</h1>
+    <p>چون بعضی آدما خودشون قشنگ‌ترین گل دنیان...</p>
+
+    <div class="flower">
+
+        <div class="stem"></div>
+
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <div class="bloom">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+
+    </div>
+
+    <p>این گل هیچ‌وقت پژمرده نمی‌شه ❤️</p>
+
+    <button onclick="showMessage()">
+        یه چیز دیگه هم هست 💌
+    </button>
+
+    <div id="message">
+        فقط خواستم بدونی که بودنت قشنگه ❤️
+    </div>
+
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
