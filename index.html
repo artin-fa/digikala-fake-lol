@@ -1,431 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10091d">
-<title>برای تو ❤️</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1119">
+<title>یه باغ کوچیک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
-:root {
-    --pink: #ff75ad;
-    --light: #ffd5e6;
-    --purple: #a36bff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    overflow: hidden;
-    font-family: 'Vazirmatn', sans-serif;
-    color: white;
-    background:
-        radial-gradient(ellipse at 50% 45%, #43204c 0%, transparent 55%),
-        linear-gradient(145deg, #080714, #160d28 55%, #25102b);
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+  :root { --font: "Vazirmatn", Tahoma, "Segoe UI", sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--font);
+    color: #f6e7dc;
+    background: linear-gradient(#070d14 0%, #0f1b26 60%, #16282d 100%);
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+  header { position: fixed; top: 0; inset-inline: 0; padding: 36px 24px 0; text-align: center; pointer-events: none; }
+  h1 { font-weight: 200; font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.3; letter-spacing: -.01em; }
+  .hint { margin-top: 8px; font-weight: 300; font-size: 1rem; color: #8fa3ad; transition: opacity 1.2s; }
+  .hint.gone { opacity: 0; }
+  #line {
+    position: fixed; inset-inline: 0; bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    text-align: center; padding: 0 24px; min-height: 2.4em;
+    font-weight: 300; font-size: clamp(1.15rem, 4.6vw, 1.6rem); line-height: 1.8; color: #ffd3b8;
     pointer-events: none;
-    opacity: .3;
-    background-image:
-        radial-gradient(#fff 1px, transparent 1px);
-    background-size: 48px 48px;
-}
-
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-}
-
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 0 8px white;
-    animation: twinkle var(--duration) ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-    from { opacity: .15; transform: scale(.6); }
-    to { opacity: 1; transform: scale(1.7); }
-}
-
-.scene {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    position: relative;
-    z-index: 2;
-}
-
-.card {
-    width: min(440px, 100%);
-    min-height: 650px;
-    padding: 35px 25px;
-    text-align: center;
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 32px;
-    background: rgba(255,255,255,.055);
-    backdrop-filter: blur(18px);
-    box-shadow: 0 30px 100px #0006,
-                inset 0 1px 0 #ffffff15;
-    animation: entrance 1.5s cubic-bezier(.2,.8,.2,1) both;
-}
-
-@keyframes entrance {
-    from { opacity: 0; transform: translateY(35px) scale(.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.tag {
-    padding: 7px 17px;
-    border-radius: 30px;
-    background: #ff75ad18;
-    border: 1px solid #ff75ad44;
-    color: #ffb8d5;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-h1 {
-    margin-top: 20px;
-    font-size: clamp(25px, 6vw, 34px);
-    font-weight: 700;
-    background: linear-gradient(90deg,#fff,#ffb4d4,#d4a7ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.subtitle {
-    margin-top: 8px;
-    color: #c6b5d5;
-    font-size: 13px;
-    font-weight: 300;
-}
-
-.flower-area {
-    width: 260px;
-    height: 290px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    margin-top: 20px;
-}
-
-.glow {
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    background: #ff398c;
-    filter: blur(85px);
-    opacity: .27;
-    animation: pulse 4s infinite alternate;
-}
-
-@keyframes pulse {
-    to { transform: scale(1.4); opacity: .45; }
-}
-
-.rose {
-    width: 180px;
-    height: 210px;
-    position: relative;
-    animation: floating 4s ease-in-out infinite;
-    filter: drop-shadow(0 0 20px #ff4e9855);
-}
-
-@keyframes floating {
-    0%,100% { transform: translateY(5px) rotate(-2deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-}
-
-.stem {
-    position: absolute;
-    width: 7px;
-    height: 115px;
-    background: linear-gradient(90deg,#176c43,#70d68c);
-    bottom: 0;
-    left: 87px;
-    border-radius: 10px;
-    z-index: 0;
-}
-
-.leaf {
-    position: absolute;
-    width: 65px;
-    height: 30px;
-    background: linear-gradient(135deg,#8ae5a1,#176c43);
-    border-radius: 100% 0 100% 0;
-}
-
-.leaf.one {
-    bottom: 45px;
-    left: 29px;
-    transform: rotate(10deg);
-}
-
-.leaf.two {
-    bottom: 75px;
-    right: 22px;
-    transform: rotate(75deg);
-}
-
-.bud {
-    position: absolute;
-    width: 130px;
-    height: 140px;
-    left: 25px;
-    top: 0;
-}
-
-.petal {
-    position: absolute;
-    width: 64px;
-    height: 94px;
-    left: 33px;
-    top: 13px;
-    border-radius: 50% 50% 43% 43%;
-    transform-origin: 50% 80%;
-    background: linear-gradient(145deg,#ffb3d0 0%,#ff5799 48%,#a71959 100%);
-    box-shadow: inset -7px -8px 15px #870c4c55,
-                inset 5px 5px 12px #fff4;
-    animation: openPetal 2s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.petal:nth-child(1) { --angle: 0deg; animation-delay: .3s; }
-.petal:nth-child(2) { --angle: 60deg; animation-delay: .45s; }
-.petal:nth-child(3) { --angle: 120deg; animation-delay: .6s; }
-.petal:nth-child(4) { --angle: 180deg; animation-delay: .75s; }
-.petal:nth-child(5) { --angle: 240deg; animation-delay: .9s; }
-.petal:nth-child(6) { --angle: 300deg; animation-delay: 1.05s; }
-
-@keyframes openPetal {
-    from {
-        transform: rotate(var(--angle)) scale(.1);
-        opacity: 0;
-    }
-    to {
-        transform: rotate(var(--angle)) scale(1);
-        opacity: 1;
-    }
-}
-
-.core {
-    position: absolute;
-    width: 42px;
-    height: 42px;
-    top: 54px;
-    left: 44px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%,#fff0a7,#ffb22e 65%,#e46b18);
-    box-shadow: 0 0 25px #ffc44b99;
-    z-index: 5;
-}
-
-.core::after {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border-radius: 50%;
-    background: #ffdc76;
-    box-shadow: 0 0 10px white;
-}
-
-.message {
-    margin-top: 4px;
-    line-height: 2.1;
-    font-size: 14px;
-    color: #e5d4ef;
-}
-
-.message strong {
-    color: #ff9fc5;
-    font-weight: 600;
-}
-
-.action {
-    margin-top: 22px;
-    padding: 13px 30px;
-    border: 0;
-    border-radius: 15px;
-    color: white;
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    background: linear-gradient(110deg,#ed5796,#a45be8);
-    box-shadow: 0 8px 30px #d64e9b44;
-    transition: .3s;
-}
-
-.action:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px #d64e9b77;
-}
-
-.hidden-message {
-    display: none;
-    margin-top: 17px;
-    padding: 15px;
-    border-radius: 16px;
-    width: 100%;
-    background: #ffffff0b;
-    border: 1px solid #ff9fc533;
-    color: #ffe0ed;
-    font-size: 14px;
-    line-height: 2;
-    animation: entrance .7s ease both;
-}
-
-.hidden-message.show {
-    display: block;
-}
-
-.footer {
-    margin-top: auto;
-    padding-top: 24px;
-    font-size: 11px;
-    color: #9e8cac;
-}
-
-.particle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 5;
-    animation: drift linear forwards;
-}
-
-@keyframes drift {
-    from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-    10% { opacity: .8; }
-    90% { opacity: .7; }
-    to { transform: translateY(-15vh) rotate(400deg); opacity: 0; }
-}
-
-@media(max-height: 720px) {
-    .card { min-height: 570px; padding: 22px; }
-    .flower-area { transform: scale(.8); margin: 0; }
-}
-
-@media(max-width: 400px) {
-    .card { min-height: 610px; padding: 25px 18px; }
-}
+  }
+  #line.in { animation: in .9s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  button {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    font: 500 1rem var(--font); color: #ffd3b8; cursor: pointer;
+    background: rgba(255, 211, 184, .08); border: 1px solid rgba(255, 211, 184, .45);
+    border-radius: 999px; padding: 12px 30px; transition: background .2s, transform .15s;
+  }
+  button:hover { background: rgba(255, 211, 184, .18); }
+  button:active { transform: translateX(-50%) scale(.95); }
+  :focus-visible { outline: 3px solid #ffd3b8; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { #line.in { animation: none; } }
 </style>
 </head>
-
 <body>
-
-<div class="stars" id="stars"></div>
-
-<main class="scene">
-    <section class="card">
-
-        <div class="tag">✦ A LITTLE GIFT FOR YOU ✦</div>
-
-        <h1>برای قشنگ‌ترین آدم دنیا</h1>
-
-        <p class="subtitle">
-            یه چیز کوچیک، با یه عالمه حس خوب...
-        </p>
-
-        <div class="flower-area">
-            <div class="glow"></div>
-
-            <div class="rose">
-                <div class="stem"></div>
-                <div class="leaf one"></div>
-                <div class="leaf two"></div>
-
-                <div class="bud">
-                    <div class="petal"></div>
-                    <div class="petal"></div>
-                    <div class="petal"></div>
-                    <div class="petal"></div>
-                    <div class="petal"></div>
-                    <div class="petal"></div>
-                    <div class="core"></div>
-                </div>
-            </div>
-        </div>
-
-        <p class="message">
-            بعضی زیبایی‌ها رو نمیشه توصیف کرد...<br>
-            فقط میشه از دیدنشون <strong>لذت برد.</strong>
-        </p>
-
-        <button class="action" id="reveal">
-            یه پیام مخصوص تو 💌
-        </button>
-
-        <div class="hidden-message" id="secret">
-            بین این همه گل توی دنیا،<br>
-            این یکی رو انتخاب کردم که<br>
-            فقط به یاد تو باشه. ❤️
-        </div>
-
-        <div class="footer">
-            MADE WITH LOVE · JUST FOR YOU ♡
-        </div>
-
-    </section>
-</main>
+<canvas id="c" aria-label="باغ گل"></canvas>
+<header>
+  <h1 id="title"></h1>
+  <p class="hint" id="hint">هر جا بزنی، یه گل می‌روئه.</p>
+</header>
+<p id="line" aria-live="polite"></p>
+<button id="more">یه گل دیگه بکار</button>
 
 <script>
-const stars = document.getElementById('stars');
+/* ✏️ فقط این بخش رو ویرایش کن */
+const CONFIG = {
+  title: "برای تو",   // مثلا: "برای سارا"
+  messages: [
+    "یکی برای وقتی که می‌خندی.",
+    "یکی برای صدایی که هر روز دلم می‌خواد بشنوم.",
+    "یکی برای همه‌ی روزهایی که با تو بهتر گذشت.",
+    "یکی برای اینکه کنارت، ساده‌ترین جای دنیاست.",
+    "یکی برای تو، فقط چون تو هستی."
+  ],
+  after: [          // بعد از تموم شدن پیام‌ها، به‌صورت تصادفی
+    "باز هم یکی. تموم‌شدنی نیست.",
+    "هر چی بکارم، کمه.",
+    "این یکی برای فردا."
+  ]
+};
 
-for (let i = 0; i < 110; i++) {
-    const star = document.createElement('span');
-    star.className = 'star';
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.setProperty('--duration', (1.5 + Math.random() * 4) + 's');
-    star.style.animationDelay = Math.random() * 4 + 's';
-    stars.appendChild(star);
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const rnd = (a, b) => a + Math.random() * (b - a);
+let W, H, dpr;
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener("resize", resize); resize();
+
+document.getElementById("title").textContent = CONFIG.title;
+document.title = CONFIG.title;
+
+/* ---------- ambient ---------- */
+const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * .55, p: rnd(0, 6), s: rnd(.4, 1.3) }));
+const flies = Array.from({ length: 34 }, () => ({ x: Math.random(), y: rnd(.35, .95), p: rnd(0, 6), sp: rnd(.2, .6) }));
+const falling = [];
+
+/* ---------- flowers ---------- */
+const PALETTES = [350, 14, 28, 285, 330, 48, 200];
+const flowers = [];
+
+class Flower {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.bx = clamp(x + rnd(-70, 70), 20, W - 20); this.by = H + 12;
+    this.cx = this.bx + (x - this.bx) * .1 + rnd(-90, 90);
+    this.cy = (this.by + y) / 2;
+    this.r = clamp(Math.min(W, H) * rnd(.085, .12), 34, 86);
+    this.n = Math.floor(rnd(9, 15));
+    this.hue = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+    this.ph = rnd(0, 6);
+    this.born = performance.now();
+    const side = Math.random() < .5 ? 1 : -1;
+    this.leaves = [.3, .5, .68].map((s, i) => ({ s, side: side * (i % 2 ? -1 : 1), L: this.r * rnd(.7, 1) }));
+    this.hx = x; this.hy = y; this.age = 0;
+  }
+  pt(s, sw) {
+    const u = 1 - s;
+    return { x: u * u * this.bx + 2 * u * s * this.cx + s * s * this.x + sw * s * s,
+             y: u * u * this.by + 2 * u * s * this.cy + s * s * this.y };
+  }
+  draw(now) {
+    const t = (now - this.born) / 1000 * (reduce ? 5 : 1);
+    this.age = t;
+    const sw = reduce ? 0 : Math.sin(now / 1000 * 1.1 + this.ph) * 5;
+    const g = ease(clamp(t / 2.4, 0, 1));
+
+    // stem
+    ctx.lineCap = "round"; ctx.strokeStyle = "#2f6b4f"; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let k = 0; k <= 26; k++) { const p = this.pt(g * k / 26, sw); k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
+    ctx.stroke();
+
+    // leaves
+    for (const lf of this.leaves) {
+      if (g <= lf.s) continue;
+      const k = ease(clamp((g - lf.s) / .3, 0, 1)), p = this.pt(lf.s, sw), L = lf.L * k;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(lf.side > 0 ? -.55 : Math.PI + .55);
+      ctx.fillStyle = "#3c8560";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * .5, -L * .34, L, 0); ctx.quadraticCurveTo(L * .5, L * .34, 0, 0); ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(L * .9, 0); ctx.stroke();
+      ctx.restore();
+    }
+
+    // head
+    const h = this.pt(g, sw); this.hx = h.x; this.hy = h.y;
+    const b = clamp((t - 1.8) / 3.2, 0, 1);
+    if (b <= 0) { ctx.fillStyle = "#3c8560"; ctx.beginPath(); ctx.arc(h.x, h.y, 5 * g, 0, 7); ctx.fill(); return; }
+
+    ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(sw * .012);
+    const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, this.r * 2);
+    gl.addColorStop(0, `hsla(${this.hue},90%,65%,${.28 * b})`); gl.addColorStop(1, `hsla(${this.hue},90%,65%,0)`);
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, this.r * 2, 0, 7); ctx.fill();
+
+    for (let L = 0; L < 3; L++) {
+      for (let i = 0; i < this.n; i++) {
+        const open = ease(clamp(b * 1.7 - L * .28 - i * .018, 0, 1));
+        if (open <= 0) continue;
+        const len = this.r * (1 - L * .2) * open, w = len * .44;
+        ctx.save(); ctx.rotate(i / this.n * Math.PI * 2 + L * Math.PI / this.n + L * .25);
+        const gr = ctx.createLinearGradient(0, 0, len, 0);
+        gr.addColorStop(0, `hsl(${this.hue},75%,${36 - L * 5}%)`);
+        gr.addColorStop(1, `hsl(${this.hue + 8},88%,${74 - L * 9}%)`);
+        ctx.fillStyle = gr; ctx.strokeStyle = "rgba(0,0,0,.14)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * .3, -w, len * .9, -w * .8, len, 0);
+        ctx.bezierCurveTo(len * .9, w * .8, len * .3, w, 0, 0);
+        ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+    }
+    // center: golden-angle seeds
+    const N = Math.floor(b * 150), c = this.r * .068;
+    for (let k = 1; k < N; k++) {
+      const a = k * 2.39996, d = c * Math.sqrt(k);
+      ctx.fillStyle = `hsl(${40 + (k % 18)},90%,${58 - k / 150 * 20}%)`;
+      ctx.beginPath(); ctx.arc(Math.cos(a) * d, Math.sin(a) * d, this.r * .026 + k * .004, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
 }
 
-function createPetal() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.textContent = Math.random() > .5 ? '✿' : '♥';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.fontSize = (10 + Math.random() * 15) + 'px';
-    p.style.color = Math.random() > .5 ? '#ff9fc5' : '#d5a7ff';
-    p.style.animationDuration = (8 + Math.random() * 10) + 's';
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 19000);
+/* ---------- messages & planting ---------- */
+const line = document.getElementById("line"), hint = document.getElementById("hint");
+let planted = 0;
+function say(txt) { line.textContent = txt; line.classList.remove("in"); void line.offsetWidth; line.classList.add("in"); }
+function plant(x, y) {
+  x = clamp(x, 40, W - 40); y = clamp(y, 150, H - 190);
+  flowers.push(new Flower(x, y));
+  if (flowers.length > 34) flowers.shift();
+  say(planted < CONFIG.messages.length ? CONFIG.messages[planted] : CONFIG.after[Math.floor(Math.random() * CONFIG.after.length)]);
+  planted++;
+  if (planted > 3) hint.classList.add("gone");
 }
+cv.addEventListener("pointerdown", e => plant(e.clientX, e.clientY));
+document.getElementById("more").addEventListener("click", () => plant(rnd(W * .15, W * .85), rnd(H * .3, H * .62)));
+setTimeout(() => plant(W * .5, H * .42), 500);
+setTimeout(() => plant(W * .24, H * .55), 2600);
+setTimeout(() => plant(W * .76, H * .5), 4700);
 
-setInterval(createPetal, 700);
+/* ---------- loop ---------- */
+let last = performance.now(), shed = 0;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  ctx.clearRect(0, 0, W, H);
 
-document.getElementById('reveal').addEventListener('click', function() {
-    const secret = document.getElementById('secret');
-    secret.classList.toggle('show');
+  for (const s of stars) {
+    ctx.fillStyle = `rgba(255,255,255,${.25 + .35 * Math.sin(now / 1000 * s.s + s.p)})`;
+    ctx.fillRect(s.x * W, s.y * H, 1.5, 1.5);
+  }
+  for (const f of flowers) f.draw(now);
 
-    this.textContent = secret.classList.contains('show')
-        ? 'یه بار دیگه بخون ❤️'
-        : 'یه پیام مخصوص تو 💌';
-});
+  // falling petals
+  shed += dt;
+  if (shed > .9 && !reduce) {
+    shed = 0;
+    const ok = flowers.filter(f => f.age > 5.5);
+    if (ok.length) { const f = ok[Math.floor(Math.random() * ok.length)];
+      falling.push({ x: f.hx, y: f.hy, vy: rnd(22, 40), p: rnd(0, 6), rot: rnd(0, 6), vr: rnd(-1.5, 1.5), hue: f.hue, s: f.r * .13 }); }
+  }
+  for (let i = falling.length - 1; i >= 0; i--) {
+    const p = falling[i]; p.y += p.vy * dt; p.x += Math.sin(now / 700 + p.p) * 22 * dt; p.rot += p.vr * dt;
+    if (p.y > H) { falling.splice(i, 1); continue; }
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = `hsl(${p.hue},85%,68%)`;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(p.s, -p.s, p.s * 3, -p.s * .7, p.s * 3.4, 0);
+    ctx.bezierCurveTo(p.s * 3, p.s * .7, p.s, p.s, 0, 0); ctx.fill(); ctx.restore();
+  }
+
+  // ground
+  ctx.fillStyle = "#060b10"; ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 20) ctx.lineTo(x, H - 22 - Math.sin(x * .012) * 9 - Math.sin(x * .031) * 4);
+  ctx.lineTo(W, H); ctx.fill();
+
+  // fireflies
+  for (const f of flies) {
+    const x = (f.x * W + Math.sin(now / 1000 * f.sp + f.p) * 40 + W) % W;
+    const y = f.y * H + Math.cos(now / 1000 * f.sp * .8 + f.p) * 28;
+    const a = .35 + .65 * Math.max(0, Math.sin(now / 1000 * 1.6 + f.p));
+    ctx.fillStyle = `rgba(255,224,160,${.12 * a})`; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = `rgba(255,236,190,${a})`; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
-
 </body>
 </html>
