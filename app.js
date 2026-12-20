@@ -76,7 +76,8 @@ async function mergeGuestCart(){
  const guest=JSON.parse(localStorage.getItem("demo-cart")||"{}");
  const entries=Object.entries(guest).filter(([,q])=>Number(q)>0);
  if(!entries.length)return;
- const rows=entries.map(([product_id,quantity])=>({user_id:user.id,product_id,quantity:Math.min(99,Number(quantity)),updated_at:new Date().toISOString()}));
+ const legacyIds={headphones:"هدفون بی‌سیم با کیفیت صدای عالی",watch:"ساعت هوشمند با طراحی مدرن",shoes:"کفش اسپرت مناسب استفاده روزمره",camera:"دوربین عکاسی حرفه‌ای",sunglasses:"عینک آفتابی با طراحی خاص",phone:"گوشی موبایل با طراحی زیبا",laptop:"لپ‌تاپ مناسب کار و سرگرمی",accessories:"لوازم جانبی کاربردی"};
+ const rows=entries.map(([id,quantity])=>({product:window.PRODUCTS.find(p=>p.id===id)||window.PRODUCTS.find(p=>p.name===legacyIds[id]),quantity})).filter(x=>x.product).map(x=>({user_id:user.id,product_id:x.product.id,quantity:Math.min(99,Number(x.quantity)),updated_at:new Date().toISOString()}));
  const {error}=await window.shopDB.from("cart_items").upsert(rows,{onConflict:"user_id,product_id"});
  if(error)console.warn("Guest cart could not be merged:",error.message);else localStorage.removeItem("demo-cart");
 }
