@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  await updateCount();
  if(window.STORE_ERROR)console.error("Supabase:",window.STORE_ERROR);
 });
-window.money=money;
+window.money=money;\nwindow.escapeHTML=escapeHTML;
 window.productCard=productCard;
 window.addToCart=addToCart;
 window.readCart=readCart;
