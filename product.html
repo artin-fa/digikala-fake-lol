@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جزئیات محصول</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container">
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جزئیات محصول</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container">
 <div class="breadcrumb"><a href="index.html">خانه</a> / <a href="category.html?cat=همه">محصولات</a> / جزئیات</div><div id="detail"></div>
 <h2 class="section-title">محصولات پیشنهادی</h2><div class="product-grid" id="related"></div>
 </main><div id="site-footer"></div><script>
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded",async()=>{await window.shopReady;
 const id=new URLSearchParams(location.search).get("id");
-const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+const p=window.PRODUCTS.find(x=>x.id===id);if(!p){document.getElementById("detail").innerHTML="<p>این محصول پیدا نشد یا موجود نیست.</p>";return;}
 document.title=p.name+" | دیجی‌کالا";
-document.getElementById("detail").innerHTML=`<section class="product-detail"><img src="${p.image}" alt="${p.name}"><div><div class="muted">دسته‌بندی: ${p.category}</div><h1>${p.name}</h1><p>این محصول نمونه‌ای برای نمایش صفحه جزئیات در پروژه تمرینی فروشگاه است.</p><div class="notice">ارسال سریع • ضمانت سلامت فیزیکی کالا</div><div class="detail-price">${money(p.price)}</div><button class="primary" onclick="addToCart('${p.id}')">افزودن به سبد خرید</button></div></section>`;
-document.getElementById("related").innerHTML=PRODUCTS.filter(x=>x.id!==p.id).slice(0,4).map(productCard).join("");
+document.getElementById("detail").innerHTML=`<section class="product-detail"><img src="${p.image}" alt="${p.name}"><div><div class="muted">دسته‌بندی: ${p.category}</div><h1>${p.name}</h1><p>این محصول نمونه‌ای برای نمایش صفحه جزئیات در پروژه تمرینی فروشگاه است.</p><div class="notice">ارسال سریع • ضمانت سلامت فیزیکی کالا</div><div class="detail-price">${money(Math.floor(p.price*(100-p.discount)/100))}</div><button class="primary" onclick="addToCart('${p.id}')">افزودن به سبد خرید</button></div></section>`;
+document.getElementById("related").innerHTML=window.PRODUCTS.filter(x=>x.id!==p.id).slice(0,4).map(productCard).join("");
 });
 </script></body></html>
