@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دیجی‌کالا | خرید آنلاین</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دیجی‌کالا | خرید آنلاین</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js" defer></script></head><body>
 <div id="site-header"></div><main class="container">
 <section class="hero"><div><h1>شگفت‌انگیزترین تخفیف‌ها!</h1><p>خرید هوشمندانه با بهترین قیمت‌ها</p><a class="white-btn" href="#offers">مشاهده محصولات ←</a></div><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="محصولات"></section>
 <h2 class="section-title">دسته‌بندی‌های دیجی‌کالا</h2>
@@ -17,8 +17,8 @@
 <h2 class="section-title">محبوب‌ترین محصولات</h2><section class="product-grid" id="popular-products"></section>
 </main><div id="site-footer"></div>
 <script>
-document.addEventListener("DOMContentLoaded",()=>{
-document.getElementById("home-products").innerHTML=PRODUCTS.slice(0,5).map(productCard).join("");
-document.getElementById("popular-products").innerHTML=PRODUCTS.slice(3).map(productCard).join("");
+document.addEventListener("DOMContentLoaded",async()=>{await window.shopReady;
+document.getElementById("home-products").innerHTML=window.PRODUCTS.slice(0,5).map(productCard).join("");
+document.getElementById("popular-products").innerHTML=window.PRODUCTS.slice(3).map(productCard).join("");
 });
 </script></body></html>
