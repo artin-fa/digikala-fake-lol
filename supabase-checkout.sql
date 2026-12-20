@@ -84,5 +84,12 @@ begin
 end;
 $$;
 
+
+-- Prevent clients from bypassing the validated checkout RPC with forged totals.
+drop policy if exists "Customers create own orders" on public.orders;
+drop policy if exists "Users create items for own orders" on public.order_items;
+revoke insert on public.orders from authenticated;
+revoke insert on public.order_items from authenticated;
+
 revoke all on function public.place_order(text, text, text, jsonb) from public, anon;
 grant execute on function public.place_order(text, text, text, jsonb) to authenticated;
