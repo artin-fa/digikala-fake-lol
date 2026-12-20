@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded",async()=>{await window.shopReady;
 const id=new URLSearchParams(location.search).get("id");
 const p=window.PRODUCTS.find(x=>x.id===id);if(!p){document.getElementById("detail").innerHTML="<p>این محصول پیدا نشد یا موجود نیست.</p>";return;}
 document.title=p.name+" | دیجی‌کالا";
-document.getElementById("detail").innerHTML=`<section class="product-detail"><img src="${p.image}" alt="${p.name}"><div><div class="muted">دسته‌بندی: ${p.category}</div><h1>${p.name}</h1><p>این محصول نمونه‌ای برای نمایش صفحه جزئیات در پروژه تمرینی فروشگاه است.</p><div class="notice">ارسال سریع • ضمانت سلامت فیزیکی کالا</div><div class="detail-price">${money(Math.floor(p.price*(100-p.discount)/100))}</div><button class="primary" onclick="addToCart('${p.id}')">افزودن به سبد خرید</button></div></section>`;
+document.getElementById("detail").innerHTML=`<section class="product-detail"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"><div><div class="muted">دسته‌بندی: ${escapeHTML(p.category)}</div><h1>${escapeHTML(p.name)}</h1><p>${escapeHTML(p.description||"اطلاعات بیشتری برای این محصول ثبت نشده است.")}</p><div class="notice">ارسال سریع • ضمانت سلامت فیزیکی کالا</div><p class="muted">موجودی: ${p.stock}</p><div class="detail-price">${money(Math.floor(p.price*(100-p.discount)/100))}</div><button class="primary" onclick="addToCart('${p.id}')">افزودن به سبد خرید</button></div></section>`;
 document.getElementById("related").innerHTML=window.PRODUCTS.filter(x=>x.id!==p.id).slice(0,4).map(productCard).join("");
 });
 </script></body></html>
