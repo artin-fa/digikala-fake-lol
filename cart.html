@@ -1,14 +1,36 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سبد خرید</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container"><h1 class="page-heading">سبد خرید شما</h1><div id="cart-content"></div></main><div id="site-footer"></div><script>
-function renderCart(){
-const cart=JSON.parse(localStorage.getItem("demo-cart")||"{}");
-const entries=Object.entries(cart).filter(([id,q])=>q>0);
-const host=document.getElementById("cart-content");
-if(!entries.length){host.innerHTML='<div class="empty"><h2>سبد خرید شما خالی است 🛒</h2><p class="muted">هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p><br><a class="primary" href="index.html">رفتن به فروشگاه</a></div>';return;}
-let total=0;
-const rows=entries.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return "";total+=p.price*q;return `<div class="cart-row"><img src="${p.image}" alt=""><div class="grow"><b>${p.name}</b><p class="muted">${money(p.price)} × ${q}</p></div><button class="secondary" onclick="changeQty('${id}',-1)">−</button><b>${q}</b><button class="secondary" onclick="changeQty('${id}',1)">+</button><button class="secondary" onclick="removeItem('${id}')">حذف</button></div>`;}).join("");
-host.innerHTML=`<div class="cart-layout"><section class="panel">${rows}</section><aside class="summary"><h3>خلاصه سفارش</h3><p><span>مجموع</span><b>${money(total)}</b></p><p><span>هزینه ارسال</span><b>رایگان</b></p><hr><p><b>مبلغ قابل پرداخت</b><b>${money(total)}</b></p><button class="primary" style="width:100%" onclick="alert('این نسخه نمایشی است و پرداخت واقعی ندارد.')">ادامه فرایند خرید</button></aside></div>`;
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سبد خرید</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container"><h1 class="page-heading">سبد خرید شما</h1><div id="cart-content"></div></main><div id="site-footer"></div><script>
+async function renderCart(){
+ await window.shopReady;
+ const host=document.getElementById("cart-content");
+ try{
+  const cart=await readCart();
+  const entries=Object.entries(cart).filter(([id,q])=>Number(q)>0);
+  const rows=entries.map(([id,q])=>({p:window.PRODUCTS.find(x=>x.id===id),q:Number(q)})).filter(x=>x.p);
+  if(!rows.length){host.innerHTML='<div class="empty"><h2>سبد خرید شما خالی است 🛒</h2><p class="muted">هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p><br><a class="primary" href="index.html">رفتن به فروشگاه</a></div>';return;}
+  let total=0;
+  const markup=rows.map(({p,q})=>{const price=Math.floor(p.price*(100-p.discount)/100);total+=price*q;return '<div class="cart-row"><img src="'+escapeHTML(p.image)+'" alt=""><div class="grow"><b>'+escapeHTML(p.name)+'</b><p class="muted">'+money(price)+' × '+q+'</p><small class="muted">موجودی: '+p.stock+'</small></div><button class="secondary" onclick="changeQty(\''+p.id+'\',-1)">−</button><b>'+q+'</b><button class="secondary" onclick="changeQty(\''+p.id+'\',1)">+</button><button class="secondary" onclick="removeItem(\''+p.id+'\')">حذف</button></div>';}).join("");
+  const user=await currentShopUser();
+  host.innerHTML='<div class="cart-layout"><section class="panel">'+markup+'</section><aside class="summary"><h3>خلاصه سفارش</h3><p><span>مجموع</span><b>'+money(total)+'</b></p><p><span>هزینه ارسال</span><b>رایگان</b></p><hr><p><b>مبلغ قابل پرداخت</b><b>'+money(total)+'</b></p>'+(user?'<form id="checkout-form" style="display:grid;gap:9px;margin-top:16px"><label>نام و نام خانوادگی<input id="customer-name" required minlength="2" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px"></label><label>شماره تماس<input id="customer-phone" type="tel" required minlength="8" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px"></label><label>نشانی کامل<input id="customer-address" required minlength="8" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px"></label><button class="primary" type="submit">ثبت سفارش</button><p id="checkout-message" class="muted"></p></form>':'<p class="notice">برای ثبت سفارش ابتدا وارد حساب کاربری شوید.</p><a class="primary" style="display:block;text-align:center" href="login.html">ورود / ثبت‌نام</a>')+'</aside></div>';
+  const form=document.getElementById("checkout-form");
+  if(form)form.addEventListener("submit",submitOrder);
+ }catch(error){host.innerHTML='<p class="notice">خطا در دریافت سبد خرید: '+escapeHTML(error.message)+'</p>';}
 }
-function changeQty(id,n){const c=JSON.parse(localStorage.getItem("demo-cart")||"{}");c[id]=(c[id]||0)+n;if(c[id]<=0)delete c[id];localStorage.setItem("demo-cart",JSON.stringify(c));renderCart();updateCount();}
-function removeItem(id){const c=JSON.parse(localStorage.getItem("demo-cart")||"{}");delete c[id];localStorage.setItem("demo-cart",JSON.stringify(c));renderCart();updateCount();}
+async function changeQty(id,n){try{const cart=await readCart();const p=window.PRODUCTS.find(x=>x.id===id);const next=(Number(cart[id])||0)+n;if(next>Number(p?.stock||0)){alert("موجودی کافی نیست.");return;}await writeCartQty(id,next);await renderCart();}catch(e){alert(e.message);}}
+async function removeItem(id){try{await writeCartQty(id,0);await renderCart();}catch(e){alert(e.message);}}
+async function submitOrder(event){
+ event.preventDefault();
+ const button=event.submitter;button.disabled=true;
+ const message=document.getElementById("checkout-message");message.textContent="در حال ثبت سفارش…";
+ try{
+  const cart=await readCart();
+  const items=Object.entries(cart).filter(([,quantity])=>Number(quantity)>0).map(([product_id,quantity])=>({product_id,quantity:Number(quantity)}));
+  const {data,error}=await window.shopDB.rpc("place_order",{p_customer_name:document.getElementById("customer-name").value.trim(),p_phone:document.getElementById("customer-phone").value.trim(),p_address:document.getElementById("customer-address").value.trim(),p_items:items});
+  if(error)throw error;
+  message.textContent="سفارش با موفقیت ثبت شد. کد سفارش: "+data;
+  await renderCart();
+  alert("سفارش ثبت شد. کد سفارش: "+data);
+ }catch(error){message.textContent=error.message||"ثبت سفارش انجام نشد.";}
+ finally{button.disabled=false;}
+}
 document.addEventListener("DOMContentLoaded",renderCart);
 </script></body></html>
