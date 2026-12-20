@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نتایج جستجو</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container"><h1 class="page-heading" id="heading">نتایج جستجو</h1><section class="panel"><div class="product-grid" id="results"></div></section></main><div id="site-footer"></div><script>
-document.addEventListener("DOMContentLoaded",()=>{
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نتایج جستجو</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container"><h1 class="page-heading" id="heading">نتایج جستجو</h1><section class="panel"><div class="product-grid" id="results"></div></section></main><div id="site-footer"></div><script>
+document.addEventListener("DOMContentLoaded",async()=>{await window.shopReady;
 const q=(new URLSearchParams(location.search).get("q")||"").trim();
 document.getElementById("heading").textContent=q?`نتایج جستجو برای «${q}»`:"همه محصولات";
-const found=PRODUCTS.filter(p=>(p.name+" "+p.category).includes(q));
+const found=window.PRODUCTS.filter(p=>(p.name+" "+p.category).toLocaleLowerCase().includes(q.toLocaleLowerCase()));
 document.getElementById("results").innerHTML=found.length?found.map(productCard).join():'<p>محصولی با این عبارت پیدا نشد.</p>';
 });
 </script></body></html>
