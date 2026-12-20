@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سبد خرید</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container"><h1 class="page-heading">سبد خرید شما</h1><div id="cart-content"></div></main><div id="site-footer"></div><script>
+function renderCart(){
+const cart=JSON.parse(localStorage.getItem("demo-cart")||"{}");
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
+const host=document.getElementById("cart-content");
+if(!entries.length){host.innerHTML='<div class="empty"><h2>سبد خرید شما خالی است 🛒</h2><p class="muted">هنوز محصولی به سبد خرید اضافه نکرده‌اید.</p><br><a class="primary" href="index.html">رفتن به فروشگاه</a></div>';return;}
+let total=0;
+const rows=entries.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return "";total+=p.price*q;return `<div class="cart-row"><img src="${p.image}" alt=""><div class="grow"><b>${p.name}</b><p class="muted">${money(p.price)} × ${q}</p></div><button class="secondary" onclick="changeQty('${id}',-1)">−</button><b>${q}</b><button class="secondary" onclick="changeQty('${id}',1)">+</button><button class="secondary" onclick="removeItem('${id}')">حذف</button></div>`;}).join("");
+host.innerHTML=`<div class="cart-layout"><section class="panel">${rows}</section><aside class="summary"><h3>خلاصه سفارش</h3><p><span>مجموع</span><b>${money(total)}</b></p><p><span>هزینه ارسال</span><b>رایگان</b></p><hr><p><b>مبلغ قابل پرداخت</b><b>${money(total)}</b></p><button class="primary" style="width:100%" onclick="alert('این نسخه نمایشی است و پرداخت واقعی ندارد.')">ادامه فرایند خرید</button></aside></div>`;
+}
+function changeQty(id,n){const c=JSON.parse(localStorage.getItem("demo-cart")||"{}");c[id]=(c[id]||0)+n;if(c[id]<=0)delete c[id];localStorage.setItem("demo-cart",JSON.stringify(c));renderCart();updateCount();}
+function removeItem(id){const c=JSON.parse(localStorage.getItem("demo-cart")||"{}");delete c[id];localStorage.setItem("demo-cart",JSON.stringify(c));renderCart();updateCount();}
+document.addEventListener("DOMContentLoaded",renderCart);
+</script></body></html>

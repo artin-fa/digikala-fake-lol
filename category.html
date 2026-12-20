@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دسته‌بندی محصولات</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body><div id="site-header"></div><main class="container">
+<div class="breadcrumb"><a href="index.html">خانه</a> / دسته‌بندی محصولات</div><h1 class="page-heading" id="heading">همه محصولات</h1><section class="panel"><div class="product-grid" id="listing"></div></section>
+</main><div id="site-footer"></div><script>
+document.addEventListener("DOMContentLoaded",()=>{
+const cat=new URLSearchParams(location.search).get("cat")||"همه";
+document.title=cat+" | دیجی‌کالا";document.getElementById("heading").textContent=cat==="همه"?"همه محصولات":cat;
+const items=cat==="همه"?PRODUCTS:PRODUCTS.filter(p=>p.category===cat);
+document.getElementById("listing").innerHTML=items.length?items.map(productCard).join():'<p>محصولی در این دسته پیدا نشد.</p>';
+});
+</script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دیجی‌کالا | خرید آنلاین</title><link rel="stylesheet" href="styles.css"><script src="data.js"></script><script src="app.js" defer></script></head><body>
+<div id="site-header"></div><main class="container">
+<section class="hero"><div><h1>شگفت‌انگیزترین تخفیف‌ها!</h1><p>خرید هوشمندانه با بهترین قیمت‌ها</p><a class="white-btn" href="#offers">مشاهده محصولات ←</a></div><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="محصولات"></section>
+<h2 class="section-title">دسته‌بندی‌های دیجی‌کالا</h2>
+<section class="categories">
+<a class="category-item" href="category.html?cat=موبایل"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200"><p>موبایل</p></a>
+<a class="category-item" href="category.html?cat=دیجیتال"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200"><p>لپ‌تاپ</p></a>
+<a class="category-item" href="category.html?cat=دیجیتال"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200"><p>هدفون</p></a>
+<a class="category-item" href="category.html?cat=دیجیتال"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"><p>ساعت هوشمند</p></a>
+<a class="category-item" href="category.html?cat=مد و پوشاک"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200"><p>کفش</p></a>
+<a class="category-item" href="category.html?cat=دیجیتال"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200"><p>لوازم جانبی</p></a>
+<a class="category-item" href="category.html?cat=دیجیتال"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200"><p>دوربین</p></a>
+<a class="category-item" href="category.html?cat=مد و پوشاک"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200"><p>زیبایی و سلامت</p></a>
+</section>
+<section class="offers" id="offers"><div class="offers-head"><h2>🔥 پیشنهاد شگفت‌انگیز</h2><a class="white-btn" href="category.html?cat=همه">مشاهده همه ←</a></div><div class="product-grid" id="home-products"></div></section>
+<section class="banners"><a class="banner blue" href="category.html?cat=دیجیتال"><div><h2>دنیای تکنولوژی</h2><p>جدیدترین محصولات دیجیتال</p></div><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"></a><a class="banner pink" href="category.html?cat=مد و پوشاک"><div><h2>استایل جدید</h2><p>انتخابی برای سلیقه شما</p></div><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"></a></section>
+<h2 class="section-title">محبوب‌ترین محصولات</h2><section class="product-grid" id="popular-products"></section>
+</main><div id="site-footer"></div>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+document.getElementById("home-products").innerHTML=PRODUCTS.slice(0,5).map(productCard).join("");
+document.getElementById("popular-products").innerHTML=PRODUCTS.slice(3).map(productCard).join("");
+});
+</script></body></html>
