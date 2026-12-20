@@ -28,7 +28,7 @@ begin
      or coalesce(length(trim(p_address)), 0) < 8 then
     raise exception 'نام، شماره تماس یا نشانی معتبر نیست.';
   end if;
-  if jsonb_typeof(p_items) <> 'array'
+  if p_items is null or jsonb_typeof(p_items) <> 'array'
      or jsonb_array_length(p_items) = 0
      or jsonb_array_length(p_items) > 50 then
     raise exception 'سبد خرید معتبر نیست.';
@@ -41,7 +41,7 @@ begin
     group by x.product_id
     order by x.product_id
   loop
-    if v_item.quantity < 1 or v_item.quantity > 99 then
+    if v_item.product_id is null or v_item.quantity is null or v_item.quantity < 1 or v_item.quantity > 99 then
       raise exception 'تعداد یکی از محصولات معتبر نیست.';
     end if;
     select * into v_product
