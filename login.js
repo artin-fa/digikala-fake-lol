@@ -10,12 +10,12 @@
     message.textContent = text;
     message.style.color = error ? "#c62828" : "#16834a";
   }
-  function renderMode() {
+  function renderMode(clearMessage=true) {
     $("auth-title").textContent = mode === "login" ? "ورود به حساب کاربری" : "ساخت حساب کاربری";
     $("auth-submit").textContent = mode === "login" ? "ورود" : "ثبت‌نام";
     $("auth-switch").textContent = mode === "login" ? "حساب ندارید؟ ثبت‌نام کنید" : "قبلاً حساب ساخته‌اید؟ وارد شوید";
     $("auth-password").autocomplete = mode === "login" ? "current-password" : "new-password";
-    setMessage("");
+    if (clearMessage) setMessage("");
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
@@ -56,9 +56,9 @@
           setMessage("حساب ساخته شد؛ در حال انتقال…");
           location.href = "index.html";
         } else {
-          setMessage("حساب ساخته شد. ایمیلت را برای تأیید باز کن، سپس وارد شو.");
           mode = "login";
-          renderMode();
+          renderMode(false);
+          setMessage("ثبت‌نام انجام شد! از طرف Supabase یک ایمیل تأیید برایت ارسال شده است. وارد ایمیلت شو و روی لینک تأیید حساب کلیک کن؛ اگر ایمیل را ندیدی، پوشه Spam یا Junk را هم بررسی کن. بعد از تأیید، با همین ایمیل و رمز عبور وارد شو.");
         }
       }
     } catch (error) {
